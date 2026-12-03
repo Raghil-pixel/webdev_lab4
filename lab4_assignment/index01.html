@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 1. Quiz Questions Array
+// Stores objects containing each question and its corresponding lowercase answer
+const quizQuestions = [
+  {
+    question: "What does CSS stand for?",
+    answer: "cascading style sheets"
+  },
+  {
+    question: "Which HTML tag creates the largest heading?",
+    answer: "h1"
+  },
+  {
+    question: "Which CSS property changes the color of text?",
+    answer: "color"
+  },
+  {
+    question: "Which HTML tag is used to display an image?",
+    answer: "img"
+  },
+  {
+    question: "Which CSS property adds space inside an element, between its content and its border?",
+    answer: "padding"
+  },
+  {
+    question: "Which HTML tag is used to create a link?",
+    answer: "a"
+  }
+];
+
+// 2. Function to Run the Quiz
+function runQuiz() {
+  // 3. Score Initialization
+  let score = 0;
+  const totalQuestions = quizQuestions.length;
+
+  alert(`Welcome to the JavaScript Console Quiz!\nYou will be asked ${totalQuestions} questions.`);
+
+  // 4. Loop Through Questions
+  for (let i = 0; i < totalQuestions; i++) {
+    // 5. Prompt for User Input
+    const userResponse = prompt(`Question ${i + 1} of ${totalQuestions}:\n${quizQuestions[i].question}`);
+
+    // Handle case where user clicks "Cancel" on the prompt
+    if (userResponse === null) {
+      alert("Quiz cancelled. Thanks for playing!");
+      return;
+    }
+
+    // 6. Normalize the Input
+    const cleanedInput = userResponse.toLowerCase().trim();
+    const correctAnswer = quizQuestions[i].answer.toLowerCase().trim();
+
+    // 7. Check the Answer & 8. Provide Immediate Feedback
+    if (cleanedInput === correctAnswer) {
+      score++;
+      alert("Correct! Well done.");
+    } else {
+      alert(`Incorrect!\nThe correct answer is: ${quizQuestions[i].answer}`);
+    }
+  }
+
+  // 9. Display the Final Score
+  let finalMessage = `Quiz Over!\nYour final score is ${score} out of ${totalQuestions}.\n\n`;
+
+  if (score === totalQuestions) {
+    finalMessage += "Performance: Perfect score! Outstanding work!";
+  } else if (score >= totalQuestions / 2) {
+    finalMessage += "Performance: Good job! Keep practicing to get a perfect score.";
+  } else {
+    finalMessage += "Performance: Keep studying and try again!";
+  }
+
+  alert(finalMessage);
+}
+
+// 10. Start the Quiz
+runQuiz();
+    </script>
+</body>
+</html>
